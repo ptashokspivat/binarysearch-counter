@@ -3,7 +3,6 @@
 #include <vector>
 using namespace std;
 
-
 //searching index pertama variabel yang dicari
 int index_awal(vector<int>& arr, int x) {
     int left = 0, right = arr.size() - 1;
@@ -23,7 +22,6 @@ int index_awal(vector<int>& arr, int x) {
             right = mid - 1;
         }
     }
-
     return result;
 }
 
@@ -46,7 +44,6 @@ int index_akhir(vector<int>& arr, int x) {
             right = mid - 1;
         }
     }
-
     return result;
 }
 
@@ -75,7 +72,6 @@ int main(){
     }
 
     cout << "\n\nFrekuensi setiap angka:\n";
-
     for (int i = 0; i < n; i++) {
         // skip angka yang sudah dihitung
         if (i > 0 && arr[i] == arr[i - 1]) {
@@ -84,12 +80,10 @@ int main(){
 
         int first = index_awal(arr, arr[i]);
         int last = index_akhir(arr, arr[i]);
-
         int count = last - first + 1;
 
         cout << " - Angka \'" << arr[i] << "\': " << count << " kali" << endl;
     }
-
 
     return 0;
 }
